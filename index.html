@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projeto de Fundamentos de Sistemas Web - PUCRS - Fase 1">
+    <meta name="author" content="Miqueias Miguel Lucas">
+    <title>DevPortfolio | Miqueias Miguel Lucas - Sistemas Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cabeçalho Principal (Header Semântico) -->
+    <header id="topo">
+        <div class="container header-container">
+            <div class="logo-area">
+                <h1>Miqueias Miguel Lucas</h1>
+                <p class="tagline">Engenharia de Software &amp; Desenvolvimento Web Full-Stack</p>
+            </div>
+            <!-- Navegação Principal -->
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre Mim</a></li>
+                    <li><a href="#fundamentos">Fundamentos Web</a></li>
+                    <li><a href="#projetos">Projetos &amp; Skills</a></li>
+                    <li><a href="#multimidia">Multimídia</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="https://online.pucrs.br" target="_blank" rel="noopener noreferrer">Portal PUCRS &nearr;</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Seção 1: Apresentação e Sobre Mim -->
+        <section id="sobre" class="card">
+            <h2>Sobre Mim &amp; Perfil Acadêmico</h2>
+            <p>
+                Olá! Meu nome é <strong>Miqueias Miguel Lucas</strong>, estudante de Computação na 
+                <abbr title="Pontifícia Universidade Católica do Rio Grande do Sul">PUCRS</abbr>.
+                Este website representa o projeto prático da disciplina de 
+                <mark>Fundamentos de Sistemas Web</mark> (Fase 1).
+            </p>
+            <blockquote>
+                "A World Wide Web foi concebida para conectar pessoas e democratizar o acesso ao conhecimento global."
+                <br>
+                <small>&mdash; Inspirado na visão de <cite>Tim Berners-Lee</cite> (criador da WWW, 1989/1991)</small>
+            </blockquote>
+            <p>
+                O objetivo central deste projeto é consolidar na prática os princípios de arquitetura web, 
+                padronização <abbr title="World Wide Web Consortium">W3C</abbr>, semântica <em>HTML5</em> e 
+                gestão de configuração com <kbd>Git</kbd> e hospedagem no <strong>GitHub Pages</strong>.
+            </p>
+        </section>
+
+        <!-- Seção 2: Fundamentos de Sistemas Web (Aulas 1 a 5) -->
+        <section id="fundamentos" class="card">
+            <h2>Síntese dos Fundamentos de Sistemas Web (Aulas 1 a 5)</h2>
+            <article>
+                <h3>1. Evolução da Web &amp; Arquitetura em Níveis</h3>
+                <p>
+                    Compreendemos a trajetória da web desde as páginas estáticas informativas (<strong>Web 1.0</strong>), 
+                    passando pela web social e colaborativa (<strong>Web 2.0</strong>), a web semântica orientada a dados 
+                    e aplicações integradas (<strong>Web 3.0</strong>), até a convergência com Inteligência Artificial e 
+                    sistemas ciberfísicos (<strong>Web 4.0</strong>).
+                </p>
+                <p>
+                    A arquitetura clássica é estruturada em 3 camadas de serviço:
+                </p>
+                <ol type="1">
+                    <li><strong>Nível 1 (Cliente / Apresentação)</strong>: Execução no navegador local via HTML5, CSS3 e JavaScript.</li>
+                    <li><strong>Nível 2 (Servidor Web / Aplicação)</strong>: Processamento das regras de negócio e respostas HTTP/HTTPS.</li>
+                    <li><strong>Nível 3 (Dados / Persistência)</strong>: Bancos de dados relacionais e sistemas de armazenamento distribuído.</li>
+                </ol>
+            </article>
+
+            <article>
+                <h3>2. Glossário Semântico HTML5</h3>
+                <dl>
+                    <dt><strong>Tags Semânticas:</strong></dt>
+                    <dd>Elementos como <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> e <code>&lt;footer&gt;</code> que definem claramente a finalidade de cada bloco estrutural para navegadores e leitores de tela.</dd>
+                    
+                    <dt><strong>Gestão de Configuração de Software (GCS):</strong></dt>
+                    <dd>Utilização do sistema distribuído Git para rastreabilidade de código, branches colaborativas e integração com repositórios remotos.</dd>
+                </dl>
+            </article>
+        </section>
+
+        <!-- Seção 3: Habilidades & Tecnologias -->
+        <section id="projetos" class="card">
+            <h2>Competências &amp; Stack Tecnológica</h2>
+            <p>Principais tecnologias abordadas nesta primeira fase de desenvolvimento:</p>
+            <ul class="skills-list">
+                <li><strong>HTML5 Semântico:</strong> Estruturação com âncoras, tabelas, formulários e mídias nativas.</li>
+                <li><strong>CSS3 Moderno:</strong> Flexbox, Grid, design responsivo mobile-first e variáveis CSS.</li>
+                <li><strong>Git &amp; GitHub:</strong> Controle de versão profissional, commits semânticos e tags.</li>
+                <li><strong>GitHub Pages:</strong> Pipeline de implantação contínua (CI/CD) para sites estáticos.</li>
+                <li><strong>Acessibilidade &amp; SEO:</strong> Contraste adequado, hierarquia correta de headings e atributos <code>alt</code>.</li>
+            </ul>
+        </section>
+
+        <!-- Barra Lateral / Informações Adicionais (Aside) -->
+        <aside class="card aside-highlight">
+            <h3>Informações da Disciplina</h3>
+            <p><strong>Disciplina:</strong> Fundamentos de Sistemas Web (2º Semestre)</p>
+            <p><strong>Docentes:</strong> Profª. Andréa Aparecida Konzen &amp; Prof. Anderson Terroso</p>
+            <p><strong>Instituição:</strong> PUCRS Online &mdash; Graduação em Computação</p>
+            <p><strong>Data da Entrega:</strong> <time datetime="2026-11-12">12 de Novembro de 2026</time></p>
+        </aside>
+
+        <!-- Seção 4: Recursos Multimídia (HTML5) -->
+        <section id="multimidia" class="card">
+            <h2>Demonstração Multimídia Nativa (HTML5)</h2>
+            <p>
+                Conforme instruído na Aula 5, o HTML5 fornece suporte nativo a mídias sem a necessidade de plugins legados:
+            </p>
+            
+            <div class="media-grid">
+                <!-- Áudio Nativo HTML5 -->
+                <div class="media-box">
+                    <h4>Exemplo de Player de Áudio</h4>
+                    <p><small>Elemento <code>&lt;audio controls&gt;</code> nativo do navegador:</small></p>
+                    <audio controls style="width: 100%;">
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Seu navegador não suporta o elemento de áudio HTML5.
+                    </audio>
+                </div>
+
+                <!-- Vídeo Nativo HTML5 -->
+                <div class="media-box">
+                    <h4>Exemplo de Player de Vídeo</h4>
+                    <p><small>Elemento <code>&lt;video controls&gt;</code> responsivo:</small></p>
+                    <video controls width="100%" height="auto" poster="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=80">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Seu navegador não suporta o elemento de vídeo HTML5.
+                    </video>
+                </div>
+            </div>
+
+            <!-- Imagem Clicável (Hiperlink com Imagem) -->
+            <div class="image-link-demo">
+                <h4>Imagem Clicável com Hiperlink Externo</h4>
+                <p>Clique na imagem abaixo para visitar a documentação oficial da W3C:</p>
+                <a href="https://www.w3.org" target="_blank" rel="noopener noreferrer">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&auto=format&fit=crop&q=80" 
+                         alt="Código de programação em tela representando o ecossistema W3C" 
+                         width="400" 
+                         height="225" 
+                         class="responsive-img">
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção 5: Contato -->
+        <section id="contato" class="card">
+            <h2>Contato &amp; Comunicação</h2>
+            <p>
+                Para dúvidas, feedbacks ou conexões profissionais, utilize o canal direto por e-mail ou acesse o repositório no GitHub:
+            </p>
+            <div class="contact-actions">
+                <a class="btn" href="mailto:miqueiasmlucas@gmail.com?subject=Contato%20-%20Fundamentos%20de%20Sistemas%20Web%20PUCRS&amp;body=Ol%C3%A1%20Miqueias,%20acessei%20seu%20projeto%20da%20PUCRS!">
+                    &#9993; Enviar E-mail Direto
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/MiqueiasL/fundamentos-sistemas-web" target="_blank" rel="noopener noreferrer">
+                    &#128025; Ver Código no GitHub
+                </a>
+                <a class="btn btn-outline" href="#topo">&uarr; Voltar ao Topo</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Semântico -->
+    <footer>
+        <div class="container footer-container">
+            <address>
+                Desenvolvido por <strong>Miqueias Miguel Lucas</strong><br>
+                Porto Alegre / RS &mdash; Brasil<br>
+                E-mail: <a href="mailto:miqueiasmlucas@gmail.com">miqueiasmlucas@gmail.com</a>
+            </address>
+            <p class="copyright">
+                &copy; 2026 Miqueias Miguel Lucas &bull; PUCRS Online &bull; Disciplina: Fundamentos de Sistemas Web.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
