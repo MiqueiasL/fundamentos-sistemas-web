@@ -12,6 +12,8 @@
 - **Repositório no GitHub:** [https://github.com/MiqueiasL/fundamentos-sistemas-web](https://github.com/MiqueiasL/fundamentos-sistemas-web)
 - **Site Publicado (GitHub Pages):** [https://miqueiasl.github.io/fundamentos-sistemas-web/](https://miqueiasl.github.io/fundamentos-sistemas-web/)
 - **Página de Ajuda Online:** [https://miqueiasl.github.io/fundamentos-sistemas-web/ajuda.html](https://miqueiasl.github.io/fundamentos-sistemas-web/ajuda.html)
+- **Repositório da Fase 1 (HTML5 puro):** [https://github.com/MiqueiasL/petshop-patas-do-sul-fase1](https://github.com/MiqueiasL/petshop-patas-do-sul-fase1)
+- **Site Publicado da Fase 1 (GitHub Pages):** [https://miqueiasl.github.io/petshop-patas-do-sul-fase1/](https://miqueiasl.github.io/petshop-patas-do-sul-fase1/)
 
 ---
 
