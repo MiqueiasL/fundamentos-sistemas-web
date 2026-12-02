@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia de ajuda e descrição das funcionalidades do sistema web PetShop Patas do Sul.">
+    <meta name="author" content="Miqueias Miguel Lucas">
+    <title>Ajuda do Sistema | PetShop Patas do Sul</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2314532d'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='sans-serif' font-weight='bold'>P</text></svg>">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <div class="barra-acessibilidade" role="region" aria-label="Recursos de acessibilidade">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <a href="#conteudo-ajuda">Pular para o manual de ajuda</a>
+                <a href="index.html">Voltar para a página principal</a>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="btnAltoContraste" class="btn-acessibilidade" aria-pressed="false" onclick="alternarAltoContraste()">
+                    Alto contraste
+                </button>
+                <button type="button" class="btn-acessibilidade" aria-label="Diminuir tamanho da fonte" onclick="alterarTamanhoFonte(-2)">A-</button>
+                <button type="button" class="btn-acessibilidade" aria-label="Restaurar tamanho padrão da fonte" onclick="alterarTamanhoFonte(0)">A</button>
+                <button type="button" class="btn-acessibilidade" aria-label="Aumentar tamanho da fonte" onclick="alterarTamanhoFonte(2)">A+</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="cabecalho-principal py-3">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+            <div>
+                <a href="index.html" class="marca-petshop">PetShop Patas do Sul</a>
+                <p class="subtitulo-marca">Manual de ajuda e guia de funcionalidades do sistema web</p>
+            </div>
+            <nav class="navegacao-principal" aria-label="Navegação da página de ajuda">
+                <ul>
+                    <li><a href="index.html">Página Inicial</a></li>
+                    <li><a href="index.html#produtos">Produtos</a></li>
+                    <li><a href="index.html#servicos">Serviços</a></li>
+                    <li><a href="index.html#cadastro-agendamento">Agendamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-ajuda" class="container py-4">
+        <h1 class="h3 titulo-secao">Manual de Ajuda e Funcionalidades</h1>
+        <p class="text-secondary">
+            Esta página descreve as principais funcionalidades do sistema web do <strong>PetShop Patas do Sul</strong>, desenvolvido para a Fase 2 da disciplina de Fundamentos de Sistemas Web (PUCRS).
+        </p>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5 fw-bold text-success">1. Carrossel de destaques e funções temporais</h2>
+                <p class="mb-2">
+                    No topo da página inicial, o sistema apresenta a data e a hora em tempo real atualizadas a cada segundo, informando automaticamente se a loja está aberta ou fechada no horário atual.
+                </p>
+                <p class="mb-0">
+                    Logo abaixo, há um carrossel interativo com destaques do petshop, acompanhado de um botão para pausar ou retomar a rotação automática e um contador regressivo para a condição especial do dia.
+                </p>
+            </div>
+        </section>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5 fw-bold text-success">2. Catálogo de produtos em três categorias e sacola</h2>
+                <p class="mb-2">
+                    O catálogo reúne nove produtos distribuídos em três categorias obrigatórias: <strong>Acessórios</strong>, <strong>Rações não perecíveis</strong> e <strong>Higiene e limpeza</strong>.
+                </p>
+                <p class="mb-0">
+                    Utilize os botões de categoria ou o campo de busca para filtrar os itens em tempo real. Ao clicar em <em>Adicionar à sacola</em>, o sistema soma os valores automaticamente no painel de resumo.
+                </p>
+            </div>
+        </section>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5 fw-bold text-success">3. Serviços de banho e tosa e agendamento com calendário</h2>
+                <p class="mb-2">
+                    A seção de serviços exibe as opções de <strong>Banho Completo</strong>, <strong>Tosa Completa</strong> e <strong>Combo Banho e Tosa</strong>, tanto na modalidade de entrega do pet no local quanto com <strong>tele-busca</strong>.
+                </p>
+                <p class="mb-0">
+                    No formulário, preencha os dados do cliente, as informações do pet e escolha o serviço, a modalidade, a data no calendário e o horário. A barra de progresso acompanha o preenchimento dos campos obrigatórios e o valor estimado é calculado automaticamente antes da confirmação.
+                </p>
+            </div>
+        </section>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5 fw-bold text-success">4. Recursos de acessibilidade</h2>
+                <ul class="mb-0">
+                    <li><strong>Audiodescrição em imagens:</strong> todas as imagens possuem atributo <code>alt</code> descritivo para leitores de tela como NVDA, DOSVOX e Virtual Vision.</li>
+                    <li><strong>Atalhos de teclado:</strong> links no topo permitem pular diretamente para o conteúdo principal, catálogo ou agendamento utilizando a tecla Tab.</li>
+                    <li><strong>Alto contraste e ajuste de fonte:</strong> controles na barra superior permitem ativar alto contraste e aumentar ou diminuir o tamanho das letras.</li>
+                    <li><strong>Leitura em voz alta:</strong> botão dedicado utiliza a síntese de voz do navegador em português para narrar o resumo da página.</li>
+                    <li><strong>Boas práticas semânticas:</strong> separação clara entre links de navegação e botões de ação, ausência de textos em caixa alta artificial e interface totalmente em português.</li>
+                </ul>
+            </div>
+        </section>
+
+        <p>
+            <a href="index.html">Retornar para a página principal do PetShop Patas do Sul</a>
+        </p>
+    </main>
+
+    <div id="avisoTemporario" class="aviso-temporario" role="status" aria-live="polite"></div>
+
+    <footer class="rodape-principal">
+        <div class="container text-center">
+            <p class="mb-1">PetShop Patas do Sul &mdash; Manual de Ajuda do Sistema</p>
+            <p class="small mb-0">Desenvolvido por Miquéias Miguel Lucas &bull; Fundamentos de Sistemas Web &bull; PUCRS Online (2026)</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

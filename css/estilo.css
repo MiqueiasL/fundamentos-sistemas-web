@@ -1,0 +1,459 @@
+/*
+ * Folha de estilos principal - PetShop Patas do Sul
+ * Disciplina: Fundamentos de Sistemas Web (Fase 2)
+ * Autor: Miqueias Miguel Lucas
+ */
+
+:root {
+    --cor-primaria: #14532d;
+    --cor-primaria-escura: #0e3d21;
+    --cor-secundaria: #0f766e;
+    --cor-destaque: #d97706;
+    --cor-fundo: #f8fafc;
+    --cor-superficie: #ffffff;
+    --cor-texto: #1e293b;
+    --cor-texto-suave: #475569;
+    --cor-borda: #cbd5e1;
+    --cor-foco: #0284c7;
+    --raio-borda: 10px;
+    --sombra-card: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --tamanho-fonte-base: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--tamanho-fonte-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Foco visivel para navegacao por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+}
+
+/* Barra de acessibilidade no topo */
+.barra-acessibilidade {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-size: 0.875rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #334155;
+}
+
+.barra-acessibilidade a {
+    color: #93c5fd;
+    text-decoration: underline;
+    margin-right: 1rem;
+}
+
+.barra-acessibilidade a:hover {
+    color: #ffffff;
+}
+
+.btn-acessibilidade {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-acessibilidade:hover {
+    background-color: #334155;
+    border-color: #94a3b8;
+}
+
+.btn-acessibilidade:active {
+    transform: translateY(1px);
+}
+
+/* Cabecalho e navegacao principal */
+.cabecalho-principal {
+    background: linear-gradient(135deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.marca-petshop {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.marca-petshop:hover {
+    color: #dcfce7;
+}
+
+.subtitulo-marca {
+    font-size: 0.9rem;
+    color: #dcfce7;
+    margin: 0;
+}
+
+.navegacao-principal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.navegacao-principal a {
+    color: #f1f5f9;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navegacao-principal a:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* Faixa temporal com data, hora e funcionamento */
+.faixa-status-loja {
+    background-color: #ecfdf5;
+    border-bottom: 1px solid #a7f3d0;
+    color: #064e3b;
+    padding: 0.6rem 0;
+    font-size: 0.92rem;
+}
+
+.indicador-funcionamento {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.indicador-aberto {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+}
+
+.indicador-fechado {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+/* Carrossel Bootstrap customizado */
+.secao-carrossel {
+    margin-top: 1.25rem;
+}
+
+.carrossel-petshop {
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-card);
+}
+
+.carrossel-petshop .carousel-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.carrossel-petshop .carousel-caption {
+    background: rgba(15, 23, 42, 0.78);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .carrossel-petshop .carousel-item img {
+        height: 260px;
+    }
+
+    .carrossel-petshop .carousel-caption {
+        position: static;
+        background: #0f172a;
+        border-radius: 0;
+        text-align: left;
+    }
+}
+
+/* Titulos de secao */
+.titulo-secao {
+    color: var(--cor-primaria-escura);
+    font-weight: 700;
+    border-left: 5px solid var(--cor-destaque);
+    padding-left: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Faixa de oferta com contador regressivo */
+.caixa-oferta-temporal {
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: var(--raio-borda);
+    padding: 1rem 1.25rem;
+    color: #78350f;
+}
+
+.relogio-oferta {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+/* Cards de produtos */
+.card-produto {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-top-left-radius: var(--raio-borda);
+    border-top-right-radius: var(--raio-borda);
+}
+
+.etiqueta-categoria {
+    display: inline-block;
+    background-color: #e0f2fe;
+    color: #075985;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.preco-produto {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+/* Botoes de filtro */
+.btn-filtro {
+    border: 1px solid var(--cor-primaria);
+    background-color: #ffffff;
+    color: var(--cor-primaria);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.ativo {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+/* Resumo da sacola de compras */
+.painel-sacola {
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: var(--raio-borda);
+    padding: 1.25rem;
+}
+
+/* Tabela de servicos */
+.tabela-servicos caption {
+    caption-side: top;
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 0.5rem;
+}
+
+.tabela-servicos thead th {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.tabela-servicos tfoot td {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+/* Formulario e agrupamentos fieldset */
+.fieldset-cadastro {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--sombra-card);
+}
+
+.fieldset-cadastro legend {
+    float: none;
+    width: auto;
+    padding: 0 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+}
+
+.campo-obrigatorio {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+progress#progressoFormulario {
+    width: 100%;
+    height: 1.15rem;
+    accent-color: var(--cor-primaria);
+}
+
+.caixa-valor-estimado {
+    background-color: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Mensagem de aviso temporaria */
+.aviso-temporario {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 1050;
+    max-width: 380px;
+    background-color: #14532d;
+    color: #ffffff;
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    display: none;
+}
+
+.aviso-temporario.visivel {
+    display: block;
+}
+
+/* Rodape */
+.rodape-principal {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 2.5rem 0 1.5rem 0;
+    margin-top: 3rem;
+}
+
+.rodape-principal h3 {
+    color: #86efac;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.rodape-principal a {
+    color: #93c5fd;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rodape-principal a:hover {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+ * Modo de Alto Contraste para acessibilidade visual (WCAG AAA)
+ * ========================================================================== */
+body.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .cabecalho-principal,
+body.alto-contraste .barra-acessibilidade,
+body.alto-contraste .faixa-status-loja,
+body.alto-contraste .card-produto,
+body.alto-contraste .fieldset-cadastro,
+body.alto-contraste .painel-sacola,
+body.alto-contraste .caixa-oferta-temporal,
+body.alto-contraste .caixa-valor-estimado,
+body.alto-contraste .rodape-principal,
+body.alto-contraste .card,
+body.alto-contraste .table,
+body.alto-contraste .table th,
+body.alto-contraste .table td {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffff00 !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste h4,
+body.alto-contraste legend,
+body.alto-contraste .preco-produto,
+body.alto-contraste .titulo-secao {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste a {
+    color: #00ffff !important;
+    text-decoration: underline !important;
+}
+
+body.alto-contraste button,
+body.alto-contraste .btn,
+body.alto-contraste .btn-filtro,
+body.alto-contraste .btn-acessibilidade {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste button:hover,
+body.alto-contraste .btn-filtro.ativo {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}

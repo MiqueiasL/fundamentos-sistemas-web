@@ -1,60 +1,55 @@
-# PUCRS - Fundamentos de Sistemas Web
-## Projeto da Disciplina - Fase 1
+# PetShop Patas do Sul — Fundamentos de Sistemas Web (Fase 2)
 
-### Identificação
-- **Estudante:** Miqueias Miguel Lucas
-- **Disciplina:** Fundamentos de Sistemas Web (2º Semestre)
-- **Curso:** Graduação Online em Computação
-- **Instituição:** Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS)
-- **Professores:** Andréa Aparecida Konzen e Anderson Terroso
+## Identificação
+- **Estudante:** Miquéias Miguel Lucas
+- **Disciplina:** Fundamentos de Sistemas Web (2º Semestre / 2026)
+- **Curso:** Análise e Desenvolvimento de Sistemas — PUCRS Online
+- **Docentes:** Profª. Andréa Aparecida Konzen e Prof. Anderson Terroso
 
 ---
 
-### Links de Acesso
+## Links de Acesso
 - **Repositório no GitHub:** [https://github.com/MiqueiasL/fundamentos-sistemas-web](https://github.com/MiqueiasL/fundamentos-sistemas-web)
-- **Aplicação no GitHub Pages:** [https://miqueiasl.github.io/fundamentos-sistemas-web/](https://miqueiasl.github.io/fundamentos-sistemas-web/)
+- **Site Publicado (GitHub Pages):** [https://miqueiasl.github.io/fundamentos-sistemas-web/](https://miqueiasl.github.io/fundamentos-sistemas-web/)
+- **Página de Ajuda Online:** [https://miqueiasl.github.io/fundamentos-sistemas-web/ajuda.html](https://miqueiasl.github.io/fundamentos-sistemas-web/ajuda.html)
 
 ---
 
-### Objetivo e Metas do Projeto
+## Ajustes Realizados em Relação à Fase 1
 
-#### Objetivo
-Desenvolver e disponibilizar online uma aplicação web estática semântica, responsiva e acessível, aplicando os conceitos fundamentais de arquitetura web, marcação HTML5, estilização CSS3 e controle de versão abordados nas Aulas 1 a 5 da disciplina.
+Conforme orientação do feedback da Fase 1 e os requisitos da Fase 2, foram executados os seguintes ajustes estruturais e funcionais antes da publicação:
 
-#### Metas Específicas
-1. **Fundamentos e Arquitetura Web (Aulas 1 e 2):**
-   - Estruturação do projeto alinhada ao modelo de arquitetura em 3 níveis (Apresentação no cliente, Servidor Web de aplicação e Camada de persistência).
-   - Observância das recomendações de padronização da W3C e comunicação cliente-servidor padronizada via protocolo HTTP/HTTPS.
-
-2. **Tipologia de Sistemas e Usabilidade (Aula 3):**
-   - Construção de página com carregamento ágil, navegação intuitiva e design responsivo (mobile-first), garantindo legibilidade em dispositivos móveis e desktop.
-
-3. **Gestão de Configuração de Software (Aula 4):**
-   - Controle de versão distribuído por meio do Git, com histórico organizado de commits.
-   - Hospedagem remota do código-fonte no GitHub e publicação contínua em produção através do GitHub Pages.
-
-4. **Semântica Estrutural e Recursos Multimídia (Aula 5):**
-   - Utilização de tags estruturais semânticas do HTML5 (`header`, `nav`, `section`, `article`, `aside`, `footer`).
-   - Aplicação de hierarquia correta de cabeçalhos (`h1` a `h6`), listas ordenadas e não ordenadas (`ol`, `ul`), parágrafos e citações (`blockquote`).
-   - Inserção de elementos multimídia nativos (`img` com atributos dimensionais e de acessibilidade `alt`, `audio` e `video` com controles nativos) e hiperlinks internos (`#id`) e externos.
+1. **Adequação integral ao domínio do Petshop:** o conteúdo inicial da Fase 1 foi completamente reestruturado para o sistema web **PetShop Patas do Sul**, incorporando o catálogo de produtos dividido nas **3 categorias obrigatórias** (Acessórios, Rações não perecíveis e Produtos de higiene e limpeza), com **3 produtos por categoria** (total de 9 produtos com imagem, descrição e valor), além dos serviços de **Banho e Tosa** com e sem **tele-busca**.
+2. **Organização modular em diretórios (`css/`, `js/`, `img/`):** o projeto foi reorganizado em arquivos separados seguindo as boas práticas apresentadas nas Aulas 7 e 9, incluindo cópia local do **Bootstrap 5.3.3** (`css/bootstrap.min.css` e `js/bootstrap.bundle.min.js`) e imagens locais em `img/` para evitar falhas de carregamento externo.
+3. **Estilização com CSS3 e Bootstrap + Carrossel de Imagens:** inclusão de layout responsivo em grid Bootstrap, cabeçalho, tabela comparativa semântica (`<caption>`, `<thead>`, `<tbody>`, `<tfoot>`), carrossel interativo de destaques com controle de pausa e folha de estilos customizada (`css/estilo.css`).
+4. **Dinamismo com JavaScript e Funções Temporais:** implementação de relógio e indicador de funcionamento da loja em tempo real (`new Date()` + `setInterval`), contador regressivo de oferta diária (`setInterval` + `clearInterval`), avisos temporários acessíveis (`setTimeout`), filtro dinâmico por categoria, busca por texto e sacola de produtos com cálculo automático.
+5. **Formulário de Cadastro (Cliente + Pet) e Agendamento com Calendário:** formulário estruturado em três `<fieldset>` com `<legend>`, `<label>`, barra de progresso `<progress>` e `<output>`, contemplando dados completos do cliente (nome, CPF com máscara, data de nascimento, sexo, telefone, e-mail e endereço), dados do pet (nome, espécie, raça, idade, porte, nível de adaptação via `range` e cuidados especiais via `checkbox`), escolha do serviço (banho, tosa ou combo), modalidade (entrega no local ou tele-busca), seleção de data em calendário (`input type="date"`) e horário, além de gravação e listagem dos agendamentos no navegador (`localStorage`).
+6. **Acessibilidade para Deficientes Visuais e Leitores de Tela (Aula 10):** aplicação de audiodescrição detalhada em todos os atributos `alt` das imagens, barra superior com atalhos de teclado (*Pular para o conteúdo principal*), modo de **Alto Contraste**, ajuste de tamanho da fonte (`A-`, `A`, `A+`), leitura em voz alta em português (`speechSynthesis`), foco visível, separação semântica entre links (`<a>`) e botões (`<button>`), ausência de textos em caixa alta artificial e interface 100% em português.
+7. **Arquivo de Ajuda:** criação da página dedicada `ajuda.html` (acessível pelo menu e rodapé) descrevendo todas as funcionalidades do sistema.
 
 ---
 
-### Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 fundamentos-sistemas-web/
-├── index.html        # Página principal com marcação HTML5 semântica
-├── style.css         # Folha de estilos CSS3 com regras de responsividade
-└── README.md         # Documentação e identificação acadêmica da entrega
+├── index.html                  # Página principal do PetShop Patas do Sul
+├── ajuda.html                  # Página de ajuda e guia de funcionalidades
+├── css/
+│   ├── bootstrap.min.css       # Framework Bootstrap 5.3.3 local
+│   └── estilo.css              # Folha de estilos customizada e modo alto contraste
+├── js/
+│   ├── bootstrap.bundle.min.js # Scripts do Bootstrap 5.3.3 (Carrossel)
+│   └── script.js               # Lógica JavaScript (funções temporais, filtros, formulário, acessibilidade)
+├── img/                        # Imagens locais do carrossel e dos 9 produtos
+└── README.md                   # Documentação do projeto e histórico de ajustes
 ```
 
 ---
 
-### Instruções para Execução Local
+## Como Executar Localmente
 
-Para visualizar a aplicação em ambiente local:
-1. Clone este repositório:
+1. Clone o repositório:
    ```bash
    git clone https://github.com/MiqueiasL/fundamentos-sistemas-web.git
    ```
@@ -62,4 +57,4 @@ Para visualizar a aplicação em ambiente local:
    ```bash
    cd fundamentos-sistemas-web
    ```
-3. Abra o arquivo `index.html` em qualquer navegador web (Google Chrome, Microsoft Edge, Firefox).
+3. Abra o arquivo `index.html` diretamente no navegador (Microsoft Edge, Google Chrome ou Firefox).

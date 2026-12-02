@@ -1,186 +1,636 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projeto de Fundamentos de Sistemas Web - PUCRS - Fase 1">
+    <meta name="description" content="PetShop Patas do Sul - Plataforma online de produtos e agendamento de banho e tosa com ou sem tele-busca.">
     <meta name="author" content="Miqueias Miguel Lucas">
-    <title>DevPortfolio | Miqueias Miguel Lucas - Sistemas Web</title>
-    <link rel="stylesheet" href="style.css">
+    <title>PetShop Patas do Sul | Produtos, Banho e Tosa com Tele-busca</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2314532d'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='sans-serif' font-weight='bold'>P</text></svg>">
+
+    <!-- Folha de estilos local do Bootstrap 5 e folha customizada -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <!-- Cabeçalho Principal (Header Semântico) -->
-    <header id="topo">
-        <div class="container header-container">
-            <div class="logo-area">
-                <h1>Miqueias Miguel Lucas</h1>
-                <p class="tagline">Engenharia de Software &amp; Desenvolvimento Web Full-Stack</p>
+    <!-- Barra de acessibilidade e atalhos para navegacao por teclado e leitores de tela -->
+    <div class="barra-acessibilidade" role="region" aria-label="Recursos de acessibilidade">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <a href="#conteudo-principal">Pular para o conteúdo principal</a>
+                <a href="#produtos">Ir para produtos</a>
+                <a href="#cadastro-agendamento">Ir para agendamento</a>
             </div>
-            <!-- Navegação Principal -->
-            <nav>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="btnAltoContraste" class="btn-acessibilidade" aria-pressed="false" onclick="alternarAltoContraste()">
+                    Alto contraste
+                </button>
+                <button type="button" class="btn-acessibilidade" aria-label="Diminuir tamanho da fonte" onclick="alterarTamanhoFonte(-2)">
+                    A-
+                </button>
+                <button type="button" class="btn-acessibilidade" aria-label="Restaurar tamanho padrão da fonte" onclick="alterarTamanhoFonte(0)">
+                    A
+                </button>
+                <button type="button" class="btn-acessibilidade" aria-label="Aumentar tamanho da fonte" onclick="alterarTamanhoFonte(2)">
+                    A+
+                </button>
+                <button type="button" class="btn-acessibilidade" onclick="lerResumoEmVozAlta()">
+                    Ouvir resumo da página
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabecalho semantico com identificacao do petshop e menu de navegacao -->
+    <header id="topo" class="cabecalho-principal py-3">
+        <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <a href="#topo" class="marca-petshop">PetShop Patas do Sul</a>
+                <p class="subtitulo-marca">Cuidado completo, produtos selecionados e estética animal em Porto Alegre</p>
+            </div>
+
+            <nav class="navegacao-principal" aria-label="Menu principal do petshop">
                 <ul>
-                    <li><a href="#sobre">Sobre Mim</a></li>
-                    <li><a href="#fundamentos">Fundamentos Web</a></li>
-                    <li><a href="#projetos">Projetos &amp; Skills</a></li>
-                    <li><a href="#multimidia">Multimídia</a></li>
+                    <li><a href="#destaques">Início</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#cadastro-agendamento">Cadastro e Agendamento</a></li>
+                    <li><a href="ajuda.html">Ajuda</a></li>
                     <li><a href="#contato">Contato</a></li>
-                    <li><a href="https://online.pucrs.br" target="_blank" rel="noopener noreferrer">Portal PUCRS &nearr;</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="container">
-        <!-- Seção 1: Apresentação e Sobre Mim -->
-        <section id="sobre" class="card">
-            <h2>Sobre Mim &amp; Perfil Acadêmico</h2>
-            <p>
-                Olá! Meu nome é <strong>Miqueias Miguel Lucas</strong>, estudante de Computação na 
-                <abbr title="Pontifícia Universidade Católica do Rio Grande do Sul">PUCRS</abbr>.
-                Este website representa o projeto prático da disciplina de 
-                <mark>Fundamentos de Sistemas Web</mark> (Fase 1).
-            </p>
-            <blockquote>
-                "A World Wide Web foi concebida para conectar pessoas e democratizar o acesso ao conhecimento global."
-                <br>
-                <small>&mdash; Inspirado na visão de <cite>Tim Berners-Lee</cite> (criador da WWW, 1989/1991)</small>
-            </blockquote>
-            <p>
-                O objetivo central deste projeto é consolidar na prática os princípios de arquitetura web, 
-                padronização <abbr title="World Wide Web Consortium">W3C</abbr>, semântica <em>HTML5</em> e 
-                gestão de configuração com <kbd>Git</kbd> e hospedagem no <strong>GitHub Pages</strong>.
-            </p>
-        </section>
+    <!-- Faixa dinamica com relogio em tempo real e situacao de funcionamento (JavaScript / Date / setInterval) -->
+    <section class="faixa-status-loja" aria-label="Horário atual e funcionamento da loja">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <strong>Data e hora local:</strong>
+                <span id="relogioLoja" aria-live="off">Carregando horário...</span>
+            </div>
+            <div>
+                <span id="statusFuncionamento" class="indicador-funcionamento indicador-aberto">
+                    Verificando funcionamento...
+                </span>
+            </div>
+        </div>
+    </section>
 
-        <!-- Seção 2: Fundamentos de Sistemas Web (Aulas 1 a 5) -->
-        <section id="fundamentos" class="card">
-            <h2>Síntese dos Fundamentos de Sistemas Web (Aulas 1 a 5)</h2>
-            <article>
-                <h3>1. Evolução da Web &amp; Arquitetura em Níveis</h3>
-                <p>
-                    Compreendemos a trajetória da web desde as páginas estáticas informativas (<strong>Web 1.0</strong>), 
-                    passando pela web social e colaborativa (<strong>Web 2.0</strong>), a web semântica orientada a dados 
-                    e aplicações integradas (<strong>Web 3.0</strong>), até a convergência com Inteligência Artificial e 
-                    sistemas ciberfísicos (<strong>Web 4.0</strong>).
-                </p>
-                <p>
-                    A arquitetura clássica é estruturada em 3 camadas de serviço:
-                </p>
-                <ol type="1">
-                    <li><strong>Nível 1 (Cliente / Apresentação)</strong>: Execução no navegador local via HTML5, CSS3 e JavaScript.</li>
-                    <li><strong>Nível 2 (Servidor Web / Aplicação)</strong>: Processamento das regras de negócio e respostas HTTP/HTTPS.</li>
-                    <li><strong>Nível 3 (Dados / Persistência)</strong>: Bancos de dados relacionais e sistemas de armazenamento distribuído.</li>
-                </ol>
-            </article>
+    <!-- Conteudo Principal -->
+    <main id="conteudo-principal" class="container py-4">
+        <!-- Secao 1: Carrossel de Destaques (Bootstrap Carousel) -->
+        <section id="destaques" class="secao-carrossel mb-5" aria-label="Destaques do petshop">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h1 class="h3 titulo-secao mb-0">Bem-vindo ao PetShop Patas do Sul</h1>
+                <button type="button" id="btnPausarCarrossel" class="btn btn-outline-secondary btn-sm" aria-pressed="false" onclick="alternarPausaCarrossel()">
+                    Pausar carrossel
+                </button>
+            </div>
 
-            <article>
-                <h3>2. Glossário Semântico HTML5</h3>
-                <dl>
-                    <dt><strong>Tags Semânticas:</strong></dt>
-                    <dd>Elementos como <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code> e <code>&lt;footer&gt;</code> que definem claramente a finalidade de cada bloco estrutural para navegadores e leitores de tela.</dd>
-                    
-                    <dt><strong>Gestão de Configuração de Software (GCS):</strong></dt>
-                    <dd>Utilização do sistema distribuído Git para rastreabilidade de código, branches colaborativas e integração com repositórios remotos.</dd>
-                </dl>
-            </article>
-        </section>
-
-        <!-- Seção 3: Habilidades & Tecnologias -->
-        <section id="projetos" class="card">
-            <h2>Competências &amp; Stack Tecnológica</h2>
-            <p>Principais tecnologias abordadas nesta primeira fase de desenvolvimento:</p>
-            <ul class="skills-list">
-                <li><strong>HTML5 Semântico:</strong> Estruturação com âncoras, tabelas, formulários e mídias nativas.</li>
-                <li><strong>CSS3 Moderno:</strong> Flexbox, Grid, design responsivo mobile-first e variáveis CSS.</li>
-                <li><strong>Git &amp; GitHub:</strong> Controle de versão profissional, commits semânticos e tags.</li>
-                <li><strong>GitHub Pages:</strong> Pipeline de implantação contínua (CI/CD) para sites estáticos.</li>
-                <li><strong>Acessibilidade &amp; SEO:</strong> Contraste adequado, hierarquia correta de headings e atributos <code>alt</code>.</li>
-            </ul>
-        </section>
-
-        <!-- Barra Lateral / Informações Adicionais (Aside) -->
-        <aside class="card aside-highlight">
-            <h3>Informações da Disciplina</h3>
-            <p><strong>Disciplina:</strong> Fundamentos de Sistemas Web (2º Semestre)</p>
-            <p><strong>Docentes:</strong> Profª. Andréa Aparecida Konzen &amp; Prof. Anderson Terroso</p>
-            <p><strong>Instituição:</strong> PUCRS Online &mdash; Graduação em Computação</p>
-            <p><strong>Data da Entrega:</strong> <time datetime="2026-11-12">12 de Novembro de 2026</time></p>
-        </aside>
-
-        <!-- Seção 4: Recursos Multimídia (HTML5) -->
-        <section id="multimidia" class="card">
-            <h2>Demonstração Multimídia Nativa (HTML5)</h2>
-            <p>
-                Conforme instruído na Aula 5, o HTML5 fornece suporte nativo a mídias sem a necessidade de plugins legados:
-            </p>
-            
-            <div class="media-grid">
-                <!-- Áudio Nativo HTML5 -->
-                <div class="media-box">
-                    <h4>Exemplo de Player de Áudio</h4>
-                    <p><small>Elemento <code>&lt;audio controls&gt;</code> nativo do navegador:</small></p>
-                    <audio controls style="width: 100%;">
-                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
-                        Seu navegador não suporta o elemento de áudio HTML5.
-                    </audio>
+            <div id="carrosselDestaques" class="carousel slide carrossel-petshop" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Banho e tosa com carinho"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="1" aria-label="Slide 2: Catálogo de produtos em três categorias"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="2" aria-label="Slide 3: Serviço de tele-busca agendada"></button>
                 </div>
 
-                <!-- Vídeo Nativo HTML5 -->
-                <div class="media-box">
-                    <h4>Exemplo de Player de Vídeo</h4>
-                    <p><small>Elemento <code>&lt;video controls&gt;</code> responsivo:</small></p>
-                    <video controls width="100%" height="auto" poster="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=80">
-                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-                        Seu navegador não suporta o elemento de vídeo HTML5.
-                    </video>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="img/banner-banho-tosa.jpg" class="d-block w-100" alt="Cachorro sendo higienizado durante banho relaxante com água morna e produtos neutros no petshop" width="1200" height="520">
+                        <div class="carousel-caption text-start">
+                            <h2 class="h4">Estética Animal: Banho e Tosa</h2>
+                            <p class="mb-0">Profissionais qualificados, ambiente climatizado e produtos dermatologicamente testados para cães e gatos.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="img/banner-produtos.jpg" class="d-block w-100" alt="Cão saudável e alegre em ambiente aconchegante representando a linha completa de acessórios, rações e higiene" width="1200" height="520">
+                        <div class="carousel-caption text-start">
+                            <h2 class="h4">Produtos para o Dia a Dia do seu Pet</h2>
+                            <p class="mb-0">Acessórios, rações secas não perecíveis e itens de higiene e limpeza com entrega rápida.</p>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="img/banner-telebusca.jpg" class="d-block w-100" alt="Dois cães felizes caminhando com segurança ao ar livre, representando o conforto do serviço de tele-busca" width="1200" height="520">
+                        <div class="carousel-caption text-start">
+                            <h2 class="h4">Tele-busca ou Entrega no Local</h2>
+                            <p class="mb-0">Agende pelo calendário online e escolha buscar seu pet em casa ou entregá-lo diretamente na nossa unidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="prev" aria-label="Slide anterior">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="next" aria-label="Próximo slide">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <!-- Faixa de oferta com contador regressivo (funcao temporal setInterval) -->
+            <div class="caixa-oferta-temporal mt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <strong>Condição especial do dia:</strong> Agende o Combo Banho e Tosa online e ganhe hidratação de pelos sem custo adicional.
+                </div>
+                <div>
+                    <span>Tempo restante hoje: </span>
+                    <span id="contadorOferta" class="relogio-oferta">--h --m --s</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secao 2: Catalogo de Produtos (3 categorias obrigatorias com 3 itens cada) -->
+        <section id="produtos" class="mb-5" aria-labelledby="titulo-produtos">
+            <h2 id="titulo-produtos" class="h3 titulo-secao">Catálogo de Produtos</h2>
+            <p class="text-secondary">
+                Confira nossos produtos organizados em três categorias: <strong>Acessórios</strong>, <strong>Rações não perecíveis</strong> e <strong>Higiene e limpeza</strong>.
+            </p>
+
+            <!-- Filtros por categoria e busca por texto -->
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-12 col-lg-8 d-flex flex-wrap gap-2" role="group" aria-label="Filtrar produtos por categoria">
+                    <button type="button" class="btn-filtro ativo" data-categoria="todos" aria-pressed="true">Todos (9)</button>
+                    <button type="button" class="btn-filtro" data-categoria="acessorios" aria-pressed="false">Acessórios (3)</button>
+                    <button type="button" class="btn-filtro" data-categoria="racoes" aria-pressed="false">Rações não perecíveis (3)</button>
+                    <button type="button" class="btn-filtro" data-categoria="higiene" aria-pressed="false">Higiene e limpeza (3)</button>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <label for="buscaProduto" class="visually-hidden">Buscar produto por nome ou descrição</label>
+                    <input type="search" id="buscaProduto" class="form-control" placeholder="Buscar produto por nome ou descrição...">
                 </div>
             </div>
 
-            <!-- Imagem Clicável (Hiperlink com Imagem) -->
-            <div class="image-link-demo">
-                <h4>Imagem Clicável com Hiperlink Externo</h4>
-                <p>Clique na imagem abaixo para visitar a documentação oficial da W3C:</p>
-                <a href="https://www.w3.org" target="_blank" rel="noopener noreferrer">
-                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&auto=format&fit=crop&q=80" 
-                         alt="Código de programação em tela representando o ecossistema W3C" 
-                         width="400" 
-                         height="225" 
-                         class="responsive-img">
-                </a>
+            <!-- Grade renderizada dinamicamente via JavaScript -->
+            <div id="gradeProdutos" class="row g-4"></div>
+
+            <!-- Painel resumo da sacola de compras -->
+            <aside class="painel-sacola mt-4" aria-label="Resumo da sacola de produtos">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h3 class="h5 fw-bold mb-0">Sacola de produtos (<span id="contadorSacola">0</span>)</h3>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="limparSacola()">
+                        Limpar sacola
+                    </button>
+                </div>
+                <ul id="listaSacola" class="mb-2 ps-3"></ul>
+                <p class="mb-0 fs-5">
+                    <strong>Total em produtos:</strong>
+                    <span id="totalSacola" class="text-success fw-bold">R$ 0,00</span>
+                </p>
+            </aside>
+        </section>
+
+        <!-- Secao 3: Servicos (Banho e Tosa com ou sem Tele-busca) -->
+        <section id="servicos" class="mb-5" aria-labelledby="titulo-servicos">
+            <h2 id="titulo-servicos" class="h3 titulo-secao">Serviços de Banho e Tosa</h2>
+            <p class="text-secondary">
+                Todos os serviços exigem agendamento prévio de data e horário. Você pode optar pela <strong>entrega do pet no local</strong> ou pelo serviço de <strong>tele-busca</strong> em endereço cadastrado.
+            </p>
+
+            <!-- Cards resumidos dos servicos -->
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold text-success">Banho Completo</h3>
+                            <p class="text-secondary flex-grow-1">
+                                Banho com água aquecida, shampoo hipoalergênico, secagem silenciosa, escovação, limpeza de ouvidos e corte de unhas.
+                            </p>
+                            <p class="mb-1"><strong>No local:</strong> R$ 55,00</p>
+                            <p class="mb-3"><strong>Com tele-busca:</strong> R$ 75,00</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-success btn-sm" onclick="selecionarServicoRapido('banho', false)">
+                                    Agendar no local
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="selecionarServicoRapido('banho', true)">
+                                    Agendar com tele-busca
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold text-success">Tosa Completa da Raça</h3>
+                            <p class="text-secondary flex-grow-1">
+                                Tosa na máquina ou na tesoura respeitando o padrão da raça e o conforto térmico do animal, incluindo tosa higiênica.
+                            </p>
+                            <p class="mb-1"><strong>No local:</strong> R$ 80,00</p>
+                            <p class="mb-3"><strong>Com tele-busca:</strong> R$ 100,00</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-success btn-sm" onclick="selecionarServicoRapido('tosa', false)">
+                                    Agendar no local
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="selecionarServicoRapido('tosa', true)">
+                                    Agendar com tele-busca
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <article class="card h-100 shadow-sm border-success">
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h5 fw-bold text-success">Combo Banho e Tosa</h3>
+                            <p class="text-secondary flex-grow-1">
+                                Pacote integrado com banho completo, hidratação nutritiva, tosa higiênica ou completa, escovação e acabamento final.
+                            </p>
+                            <p class="mb-1"><strong>No local:</strong> R$ 115,00</p>
+                            <p class="mb-3"><strong>Com tele-busca:</strong> R$ 135,00</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-success btn-sm" onclick="selecionarServicoRapido('banho_tosa', false)">
+                                    Agendar no local
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="selecionarServicoRapido('banho_tosa', true)">
+                                    Agendar com tele-busca
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Tabela completa estruturada com caption, thead, tbody e tfoot -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover tabela-servicos align-middle">
+                    <caption>Tabela comparativa de serviços, duração média e modalidades de atendimento</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Serviço</th>
+                            <th scope="col">Descrição do procedimento</th>
+                            <th scope="col">Duração média</th>
+                            <th scope="col">Entrega no local</th>
+                            <th scope="col">Com tele-busca</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Banho Completo</th>
+                            <td>Higienização com shampoo neutro, secagem, escovação e limpeza de ouvidos</td>
+                            <td>60 minutos</td>
+                            <td>R$ 55,00</td>
+                            <td>R$ 75,00</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Tosa Completa</th>
+                            <td>Tosa higiênica e corte geral na máquina ou tesoura com acabamento</td>
+                            <td>75 minutos</td>
+                            <td>R$ 80,00</td>
+                            <td>R$ 100,00</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Combo Banho e Tosa</th>
+                            <td>Banho completo, hidratação, tosa geral e corte de unhas</td>
+                            <td>110 minutos</td>
+                            <td>R$ 115,00</td>
+                            <td>R$ 135,00</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5">
+                                Observação: a taxa fixa de tele-busca (busca e entrega em veículo climatizado) é de R$ 20,00 para Porto Alegre.
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
         </section>
 
-        <!-- Seção 5: Contato -->
-        <section id="contato" class="card">
-            <h2>Contato &amp; Comunicação</h2>
-            <p>
-                Para dúvidas, feedbacks ou conexões profissionais, utilize o canal direto por e-mail ou acesse o repositório no GitHub:
+        <!-- Secao 4: Formulario de Cadastro do Cliente, do Pet e Agendamento -->
+        <section id="cadastro-agendamento" class="mb-5" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" class="h3 titulo-secao">Cadastro do Cliente, do Pet e Agendamento</h2>
+            <p class="text-secondary">
+                Preencha os dados abaixo para cadastrar você e seu pet e confirmar o agendamento do serviço desejado.
+                Campos marcados com <span class="campo-obrigatorio">*</span> são obrigatórios.
             </p>
-            <div class="contact-actions">
-                <a class="btn" href="mailto:miqueiasmlucas@gmail.com?subject=Contato%20-%20Fundamentos%20de%20Sistemas%20Web%20PUCRS&amp;body=Ol%C3%A1%20Miqueias,%20acessei%20seu%20projeto%20da%20PUCRS!">
-                    &#9993; Enviar E-mail Direto
-                </a>
-                <a class="btn btn-secondary" href="https://github.com/MiqueiasL/fundamentos-sistemas-web" target="_blank" rel="noopener noreferrer">
-                    &#128025; Ver Código no GitHub
-                </a>
-                <a class="btn btn-outline" href="#topo">&uarr; Voltar ao Topo</a>
+
+            <!-- Barra de progresso dinamica do preenchimento (tag progress e output) -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="progressoFormulario" class="fw-semibold">Progresso do preenchimento obrigatório:</label>
+                    <output id="textoProgresso" for="progressoFormulario" class="fw-semibold text-success">0% concluído</output>
+                </div>
+                <progress id="progressoFormulario" value="0" max="100"></progress>
+            </div>
+
+            <form id="formCadastroAgendamento" action="#" method="post">
+                <!-- Agrupamento 1: Dados do Cliente -->
+                <fieldset class="fieldset-cadastro">
+                    <legend>1. Dados de identificação do cliente</legend>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="clienteNome" class="form-label">Nome completo <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="clienteNome" name="clienteNome" class="form-control" placeholder="Digite seu nome completo" required>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="clienteCpf" class="form-label">CPF <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="clienteCpf" name="clienteCpf" class="form-control" placeholder="000.000.000-00" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Informe o CPF no formato 000.000.000-00" required>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="clienteNascimento" class="form-label">Data de nascimento <span class="campo-obrigatorio">*</span></label>
+                            <input type="date" id="clienteNascimento" name="clienteNascimento" class="form-control" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <span class="form-label d-block">Sexo <span class="campo-obrigatorio">*</span></span>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="clienteSexo" id="sexoFeminino" value="Feminino" required>
+                                <label class="form-check-label" for="sexoFeminino">Feminino</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="clienteSexo" id="sexoMasculino" value="Masculino">
+                                <label class="form-check-label" for="sexoMasculino">Masculino</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="clienteSexo" id="sexoNaoInformar" value="Prefiro não informar">
+                                <label class="form-check-label" for="sexoNaoInformar">Não informar</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="clienteTelefone" class="form-label">Telefone / WhatsApp <span class="campo-obrigatorio">*</span></label>
+                            <input type="tel" id="clienteTelefone" name="clienteTelefone" class="form-control" placeholder="(51) 99999-9999" maxlength="15" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="clienteEmail" class="form-label">E-mail <span class="campo-obrigatorio">*</span></label>
+                            <input type="email" id="clienteEmail" name="clienteEmail" class="form-control" placeholder="nome@exemplo.com.br" required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="clienteEndereco" class="form-label">Endereço (logradouro) <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="clienteEndereco" name="clienteEndereco" class="form-control" placeholder="Ex.: Av. Ipiranga" required>
+                        </div>
+
+                        <div class="col-6 col-md-2">
+                            <label for="clienteNumero" class="form-label">Número <span class="campo-obrigatorio">*</span></label>
+                            <input type="number" id="clienteNumero" name="clienteNumero" class="form-control" placeholder="123" min="1" required>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <label for="clienteComplemento" class="form-label">Complemento</label>
+                            <input type="text" id="clienteComplemento" name="clienteComplemento" class="form-control" placeholder="Apto, bloco ou referência">
+                        </div>
+
+                        <div class="col-12 col-md-5">
+                            <label for="clienteBairro" class="form-label">Bairro <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="clienteBairro" name="clienteBairro" class="form-control" placeholder="Informe seu bairro" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="clienteCidade" class="form-label">Cidade <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="clienteCidade" name="clienteCidade" class="form-control" placeholder="Porto Alegre" value="Porto Alegre" required>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="clienteEstado" class="form-label">Estado <span class="campo-obrigatorio">*</span></label>
+                            <select id="clienteEstado" name="clienteEstado" class="form-select" required>
+                                <option value="RS" selected>Rio Grande do Sul (RS)</option>
+                                <option value="SC">Santa Catarina (SC)</option>
+                                <option value="PR">Paraná (PR)</option>
+                                <option value="SP">São Paulo (SP)</option>
+                                <option value="RJ">Rio de Janeiro (RJ)</option>
+                                <option value="MG">Minas Gerais (MG)</option>
+                                <option value="Outro">Outro estado</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Agrupamento 2: Dados do Pet -->
+                <fieldset class="fieldset-cadastro">
+                    <legend>2. Dados de identificação do pet</legend>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="petNome" class="form-label">Nome do pet <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="petNome" name="petNome" class="form-control" placeholder="Ex.: Thor, Mel, Luna" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <span class="form-label d-block">Espécie <span class="campo-obrigatorio">*</span></span>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="petEspecie" id="especieCao" value="Cão" checked required>
+                                <label class="form-check-label" for="especieCao">Cão</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="petEspecie" id="especieGato" value="Gato">
+                                <label class="form-check-label" for="especieGato">Gato</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="petRaca" class="form-label">Raça <span class="campo-obrigatorio">*</span></label>
+                            <input type="text" id="petRaca" name="petRaca" class="form-control" placeholder="Ex.: Sem raça definida, Poodle, Shih-tzu" required>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label for="petIdade" class="form-label">Idade (anos) <span class="campo-obrigatorio">*</span></label>
+                            <input type="number" id="petIdade" name="petIdade" class="form-control" min="0" max="30" placeholder="Ex.: 3" required>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <label for="petPorte" class="form-label">Porte do animal <span class="campo-obrigatorio">*</span></label>
+                            <select id="petPorte" name="petPorte" class="form-select" required>
+                                <option value="">Selecione o porte</option>
+                                <option value="Pequeno">Pequeno (até 10 kg)</option>
+                                <option value="Médio">Médio (10 kg a 25 kg)</option>
+                                <option value="Grande">Grande (acima de 25 kg)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-5">
+                            <label for="petDocilidade" class="form-label">
+                                Nível de adaptação ao banho:
+                                <output id="saidaDocilidade" for="petDocilidade" class="fw-bold text-success">4 - Tranquilo</output>
+                            </label>
+                            <input type="range" id="petDocilidade" name="petDocilidade" class="form-range" min="1" max="5" value="4">
+                        </div>
+
+                        <div class="col-12">
+                            <span class="form-label d-block">Cuidados especiais (marque se aplicável):</span>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cuidadoAlergia" name="cuidados" value="Pele sensível ou alergia">
+                                    <label class="form-check-label" for="cuidadoAlergia">Pele sensível ou alergia</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cuidadoSecador" name="cuidados" value="Sensível ao ruído do secador">
+                                    <label class="form-check-label" for="cuidadoSecador">Sensível ao ruído do secador</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cuidadoIdoso" name="cuidados" value="Pet idoso">
+                                    <label class="form-check-label" for="cuidadoIdoso">Pet idoso</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cuidadoFocinheira" name="cuidados" value="Recomenda-se focinheira">
+                                    <label class="form-check-label" for="cuidadoFocinheira">Recomenda-se focinheira</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Agrupamento 3: Escolha do Servico e Agendamento com Calendario -->
+                <fieldset class="fieldset-cadastro">
+                    <legend>3. Escolha do serviço e agendamento</legend>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <span class="form-label d-block">Serviço desejado <span class="campo-obrigatorio">*</span></span>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="servico" id="servicoBanho" value="banho" checked required>
+                                <label class="form-check-label" for="servicoBanho">Banho Completo (R$ 55,00)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="servico" id="servicoTosa" value="tosa">
+                                <label class="form-check-label" for="servicoTosa">Tosa Completa da Raça (R$ 80,00)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="servico" id="servicoCombo" value="banho_tosa">
+                                <label class="form-check-label" for="servicoCombo">Combo Banho e Tosa (R$ 115,00)</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <span class="form-label d-block">Método de entrega e busca <span class="campo-obrigatorio">*</span></span>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="modalidade" id="modalidadeLocal" value="local" checked required>
+                                <label class="form-check-label" for="modalidadeLocal">Entrega do pet no local (sem taxa adicional)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="modalidade" id="modalidadeTelebusca" value="telebusca">
+                                <label class="form-check-label" for="modalidadeTelebusca">Tele-busca no endereço cadastrado (+ R$ 20,00)</label>
+                            </div>
+                            <p id="avisoTelebusca" class="small text-success mt-2 mb-0 d-none">
+                                Nossa equipe buscará seu pet no endereço informado no cadastro com até 30 minutos de antecedência.
+                            </p>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="dataAgendamento" class="form-label">Data do agendamento (calendário) <span class="campo-obrigatorio">*</span></label>
+                            <input type="date" id="dataAgendamento" name="dataAgendamento" class="form-control" required>
+                            <small class="text-secondary">Atendimentos disponíveis de segunda a sábado.</small>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="horarioAgendamento" class="form-label">Horário disponível <span class="campo-obrigatorio">*</span></label>
+                            <select id="horarioAgendamento" name="horarioAgendamento" class="form-select" required>
+                                <option value="">Escolha um horário</option>
+                                <option value="08:30">08:30</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:30">11:30</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:30">17:30</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="observacoesAgendamento" class="form-label">Observações adicionais</label>
+                            <textarea id="observacoesAgendamento" name="observacoesAgendamento" class="form-control" rows="3" placeholder="Informe detalhes sobre comportamento, preferências de corte ou ponto de referência para a tele-busca..."></textarea>
+                        </div>
+
+                        <!-- Valor calculado dinamicamente (tag output) -->
+                        <div class="col-12">
+                            <div class="caixa-valor-estimado">
+                                <strong>Valor total estimado do serviço:</strong>
+                                <output id="valorEstimado" class="ms-1 fw-bold text-success">R$ 55,00</output>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="aceiteTermos" name="aceiteTermos" required>
+                                <label class="form-check-label" for="aceiteTermos">
+                                    Confirmo que os dados informados são verdadeiros e autorizo o contato para confirmação do horário. <span class="campo-obrigatorio">*</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-success px-4">
+                                Confirmar cadastro e agendamento
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                Limpar formulário
+                            </button>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <!-- Caixa de confirmacao acessivel apos envio -->
+            <div id="confirmacaoAgendamento" class="alert alert-success d-none" role="status" aria-live="polite" tabindex="-1"></div>
+
+            <!-- Lista de agendamentos registrados localmente -->
+            <div class="card mt-4 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 fw-bold mb-3">Agendamentos registrados</h3>
+                    <div id="listaAgendamentos"></div>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Rodapé Semântico -->
-    <footer>
-        <div class="container footer-container">
-            <address>
-                Desenvolvido por <strong>Miqueias Miguel Lucas</strong><br>
-                Porto Alegre / RS &mdash; Brasil<br>
-                E-mail: <a href="mailto:miqueiasmlucas@gmail.com">miqueiasmlucas@gmail.com</a>
-            </address>
-            <p class="copyright">
-                &copy; 2026 Miqueias Miguel Lucas &bull; PUCRS Online &bull; Disciplina: Fundamentos de Sistemas Web.
+    <!-- Aviso temporario dinamico (aria-live para leitores de tela) -->
+    <div id="avisoTemporario" class="aviso-temporario" role="status" aria-live="polite"></div>
+
+    <!-- Rodape semantico com dados do estabelecimento, navegacao e autoria -->
+    <footer id="contato" class="rodape-principal">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <h3>PetShop Patas do Sul</h3>
+                    <address class="mb-0">
+                        Av. Ipiranga, 2450 &mdash; Jardim Botânico<br>
+                        Porto Alegre / RS &mdash; CEP 90610-000<br>
+                        CNPJ: 45.812.390/0001-74<br>
+                        Telefone: (51) 3214-8890 | WhatsApp: (51) 99412-3380<br>
+                        E-mail: <a href="mailto:contato@patasdosul.com.br">contato@patasdosul.com.br</a>
+                    </address>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h3>Navegação rápida</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-1"><a href="#topo">Voltar ao início</a></li>
+                        <li class="mb-1"><a href="#produtos">Catálogo de produtos</a></li>
+                        <li class="mb-1"><a href="#servicos">Serviços de banho e tosa</a></li>
+                        <li class="mb-1"><a href="#cadastro-agendamento">Cadastro e agendamento</a></li>
+                        <li><a href="ajuda.html">Manual de ajuda do sistema</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <h3>Informações legais e autoria</h3>
+                    <p class="mb-1"><strong>Autor:</strong> Miquéias Miguel Lucas</p>
+                    <p class="mb-1"><strong>Disciplina:</strong> Fundamentos de Sistemas Web (Fase 2)</p>
+                    <p class="mb-1"><strong>Instituição:</strong> PUCRS Online &mdash; Análise e Desenvolvimento de Sistemas</p>
+                    <p class="mb-0">
+                        Contato do desenvolvedor:
+                        <a href="mailto:miqueiasmlucas@gmail.com">miqueiasmlucas@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">
+                &copy; 2026 PetShop Patas do Sul &bull; Desenvolvido por Miquéias Miguel Lucas &bull; Todos os direitos reservados.
             </p>
         </div>
     </footer>
+
+    <!-- Scripts locais do Bootstrap e da aplicacao -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
